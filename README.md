@@ -2,8 +2,6 @@
 
 **English** | [中文](README.zh.md)
 
-> Compiled from LaneSun's proposal and replies in [janet-lang/janet#1940](https://github.com/janet-lang/janet/issues/1940) (November 2026). The issue is closed and the proposal was not merged into Janet core.
-
 ## Background: LLMs and Lisp Parentheses
 
 When humans write Lisp code, they often rely on editor highlighting to ensure the number of parentheses is correct. For LLMs, however, maintaining Lisp parentheses is quite difficult, and this has consistently been one of the factors preventing Lisp from being used at scale with LLMs.
@@ -18,7 +16,7 @@ L-expr adds an optional closing part to the tail of a list in regular Lisp synta
 - Together with indentation, it clearly indicates which starting point the end corresponds to;
 - Single-line expressions retain the original Lisp syntax.
 
-Below is the Janet-style example from the issue:
+Below is a Janet-style example:
 
 ```lisp
 (defn sum3
@@ -55,7 +53,7 @@ These were experiences accumulated during regular development, and there had bee
 - **Regular Lisp code**: There is almost no difference between standard syntax and the optimized syntax. At a nesting depth of 128 levels, the optimized syntax had a failure rate of a few percentage points; the author attributes this to the model not being specifically post-trained on it (model: DeepSeek V4.1 Flash).
 - **Lisp-based DSLs** (such as PEG grammar combinators): These may fall outside the distribution of regular training data. In that setting, the model performs far worse with standard syntax than with the optimized syntax, and the chain of thought under standard syntax is much longer.
 
-Experiment explainer image attached by the author:
+Experiment explainer image:
 
 ![Experiment explainer: closing-parentheses accuracy and reasoning overhead comparing standard Lisp syntax with labeled-closer syntax](assets/experiment-explainer.png)
 
